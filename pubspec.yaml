@@ -21,7 +21,7 @@ dependencies:
   url_launcher: ^6.0.17
 
   #check internet connection
-  connectivity: ^3.0.6
+  connectivity_plus: ^6.0.5
 
   #Bottom menu
   salomon_bottom_bar: ^3.3.1
