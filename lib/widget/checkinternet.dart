@@ -1,6 +1,6 @@
 // ignore_for_file: empty_catches
 
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/services.dart';
 
 class CheckInternet {
