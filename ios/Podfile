@@ -1,5 +1,5 @@
 # Uncomment this line to define a global platform for your project
-  platform :ios, '13.0'
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -32,13 +32,41 @@ target 'Runner' do
   use_modular_headers!
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
+
+  target 'REChain.Online Share' do
+    inherit! :search_paths
+  end
 end
 
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
     target.build_configurations.each do |config|
-      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+      # ensure all dependencies are using SQLCipher instead of SQLite
+      if config.base_configuration_reference
+        xcconfig_path = config.base_configuration_reference.real_path
+        xcconfig = File.read(xcconfig_path)
+        new_xcconfig = xcconfig.sub(' -l"sqlite3"', '')
+        File.open(xcconfig_path, "w") { |file| file << new_xcconfig }
+      end
+
+      config.build_settings['ENABLE_BITCODE'] = 'NO'
+
+      # see https://github.com/flutter-webrtc/flutter-webrtc/issues/1054
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
+      config.build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = 'arm64 i386'
+
+      if target.name == 'Reachability'
+        config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+        config.build_settings['CLANG_WARN_NON_MODULAR_INCLUDE_IN_FRAMEWORK_MODULE'] = 'NO'
+      end
+
+      config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] ||= [
+        '$(inherited)',
+        # dart: PermissionGroup.microphone
+        'PERMISSION_MICROPHONE=1',
+      ]
     end
   end
+  flutter_post_install(installer) if defined?(flutter_post_install)
 end
