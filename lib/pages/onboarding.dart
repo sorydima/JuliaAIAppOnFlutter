@@ -28,10 +28,11 @@ class _OnBoardingPageState extends State<OnBoardingPage> {
   String _connectionStatus = 'ConnectivityResult.none';
 
   void _onIntroEnd(context) {
-    CheckInternet.initConnectivity().then((value) => setState(() {
-          _connectionStatus = value;
-          debugPrint(_connectionStatus);
-        }));
+    // CheckInternet.initConnectivity().then((value) => setState(() {
+    //       _connectionStatus = value;
+    //       debugPrint(_connectionStatus);
+    //     }
+    // ));
     saveShareInfo("intro", true);
     Navigator.pushNamed(context, "/homePage", arguments: _connectionStatus);
   }
