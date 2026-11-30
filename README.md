@@ -7,7 +7,8 @@ features together in a single mobile interface.
 
 **Current version:** `1.0.2+3` · **Platforms:** Android, iOS, macOS, Web
 
-[![Codemagic build status](https://api.codemagic.io/apps/68bc9e2865f8f08eb5eaffb1/68bc9e2865f8f08eb5eaffb0/status_badge.svg)](https://codemagic.io/app/68bc9e2865f8f08eb5eaffb1/68bc9e2865f8f08eb5eaffb0/latest_build)
+https://api.codemagic.io/apps/6b0970cbcf6be3e302086674/6b0970cbcf6be3e302086673/status_badge.svg
+[![Codemagic build status](https://api.codemagic.io/apps/6b0970cbcf6be3e302086674/6b0970cbcf6be3e302086673/status_badge.svg)](https://codemagic.io/app/6b0970cbcf6be3e302086674/6b0970cbcf6be3e302086673/latest_build)
 [![Flutter CI](https://github.com/sorydima/JuliaAIAppOnFlutter/actions/workflows/flutter_ci.yml/badge.svg)](https://github.com/sorydima/JuliaAIAppOnFlutter/actions/workflows/flutter_ci.yml)
 
 ## ✨ Features
