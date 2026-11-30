@@ -11,14 +11,14 @@ class CheckInternet {
   static Future<String> initConnectivity() async {
     ConnectivityResult result = ConnectivityResult.none;
 
-    try {
-      result = await _connectivity.checkConnectivity();
-    // ignore: unused_catch_clause
-    } on PlatformException catch (e) {
+    // try {
+    //   result = await _connectivity.checkConnectivity();
+    // // ignore: unused_catch_clause
+    // } on PlatformException catch (e) {
     
-    }
+    // }
 
-    return updateConnectionStatus(result);
+    // return updateConnectionStatus(result);
   }
 
   static Future<String> updateConnectionStatus(
